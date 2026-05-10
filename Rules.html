@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 25px;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .diagonal-bonus {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .important {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .example {
+            background-color: #e8f4f8;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎲 Правила игры «Математико»</h1>
+    
+    <h2>📋 Основная информация</h2>
+    <ul>
+        <li><strong>Игроки:</strong> 1-2 человека (или игра против бота)</li>
+        <li><strong>Поле:</strong> 5×5 клеток (всего 25)</li>
+        <li><strong>Колода:</strong> 52 карты (числа от 1 до 13, каждое по 4 раза)</li>
+        <li><strong>Цель:</strong> Набрать максимальное количество очков</li>
+    </ul>
+
+    <div class='important'>
+        <strong>🎯 Главная цель:</strong> Заполнить игровое поле так, чтобы в строках, 
+        столбцах и диагоналях образовались выгодные комбинации чисел.
+    </div>
+
+    <h2>🎮 Процесс игры</h2>
+    <ol>
+        <li>Из колоды случайным образом вытягивается карта с числом от 1 до 13.</li>
+        <li>Все игроки одновременно размещают это число в любой свободной клетке своего поля.</li>
+        <li><strong>Важно:</strong> Однажды поставленное число нельзя переместить!</li>
+        <li>Игра продолжается до заполнения всех 25 клеток поля.</li>
+    </ol>
+
+    <div class='highlight'>
+        <strong>💡 Совет:</strong> Внимательно планируйте размещение чисел. 
+        Думайте не только о текущей комбинации, но и о потенциальных комбинациях в будущем!
+    </div>
+
+    <h2>📊 Комбинации и очки</h2>
+    <p>Очки начисляются за каждую строку (5), каждый столбец (5) и <strong>главную диагональ</strong>.</p>
+    
+    <table>
+        <tr>
+            <th>Комбинация</th>
+            <th>Описание</th>
+            <th>Линия</th>
+            <th>Диагональ</th>
+        </tr>
+        <tr>
+            <td>Пара</td>
+            <td>2 одинаковых числа</td>
+            <td>10</td>
+            <td class='diagonal-bonus'>20</td>
+        </tr>
+        <tr>
+            <td>Две пары</td>
+            <td>2×2 одинаковых числа</td>
+            <td>20</td>
+            <td class='diagonal-bonus'>30</td>
+        </tr>
+        <tr>
+            <td>Тройка</td>
+            <td>3 одинаковых числа</td>
+            <td>40</td>
+            <td class='diagonal-bonus'>50</td>
+        </tr>
+        <tr>
+            <td>Стрит</td>
+            <td>5 последовательных чисел</td>
+            <td>50</td>
+            <td class='diagonal-bonus'>60</td>
+        </tr>
+        <tr>
+            <td>Фулл-хаус</td>
+            <td>3 + 2 одинаковых числа</td>
+            <td>80</td>
+            <td class='diagonal-bonus'>90</td>
+        </tr>
+        <tr>
+            <td>Три 1 и два 13</td>
+            <td>Особая комбинация</td>
+            <td>100</td>
+            <td class='diagonal-bonus'>110</td>
+        </tr>
+        <tr>
+            <td>Спецнабор</td>
+            <td>1, 10, 11, 12, 13</td>
+            <td>150</td>
+            <td class='diagonal-bonus'>160</td>
+        </tr>
+        <tr>
+            <td>Каре</td>
+            <td>4 одинаковых числа</td>
+            <td>160</td>
+            <td class='diagonal-bonus'>170</td>
+        </tr>
+        <tr>
+            <td>Четыре 1</td>
+            <td>1, 1, 1, 1 + любое</td>
+            <td>200</td>
+            <td class='diagonal-bonus'>210</td>
+        </tr>
+    </table>
+
+    <div class='example'>
+        <strong>📝 Примечание:</strong> За каждую линию начисляется только 
+        <strong>одна, самая дорогая комбинация</strong>.
+    </div>
+
+    <h2>🔢 Примеры комбинаций</h2>
+    <div class='example'>
+        <strong>Стрит:</strong> 3, 4, 5, 6, 7 → 50 очков (60 на диагонали)<br>
+        <strong>Фулл-хаус:</strong> 7, 7, 7, 5, 5 → 80 очков (90 на диагонали)<br>
+        <strong>Каре:</strong> 9, 9, 9, 9, 2 → 160 очков (170 на диагонали)
+    </div>
+
+    <h2>🎯 Стратегические советы</h2>
+    <ul>
+        <li><strong>Диагональ важнее:</strong> Комбинации на диагонали дают больше очков (+10). 
+        Центральная клетка участвует в 4 линиях!</li>
+        <li><strong>Считайте карты:</strong> Помните, что каждого числа всего 4 в колоде.</li>
+        <li><strong>Будьте гибкими:</strong> Не зацикливайтесь на одной комбинации, 
+        имейте запасной план.</li>
+        <li><strong>Начинайте с центра:</strong> Размещайте важные числа в центре поля.</li>
+    </ul>
+</body>
+</html>"
